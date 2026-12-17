@@ -144,13 +144,13 @@ body {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
 }
 
 .nav-links a {
   color: var(--muted);
   text-decoration: none;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 500;
   transition: color 0.2s ease;
 }
@@ -601,6 +601,127 @@ body {
 }
 
 /* =========================================================
+   NWD EVENTS
+   ========================================================= */
+
+.events-section { border-top: 1px solid var(--line); }
+
+.events-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.events-panel {
+  aspect-ratio: 16 / 10;
+  background:
+    radial-gradient(circle at 70% 25%, rgba(139, 92, 246, 0.24), transparent 55%),
+    radial-gradient(circle at 25% 80%, rgba(34, 211, 238, 0.16), transparent 55%),
+    var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+.events-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 255, 255, 0.015) 3px 4px);
+  pointer-events: none;
+}
+
+.event-tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--cyan);
+  letter-spacing: 0.14em;
+  position: relative;
+}
+
+.event-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  line-height: 1.05;
+  color: var(--ink);
+  position: relative;
+}
+
+.event-note {
+  color: var(--muted);
+  font-size: 0.86rem;
+  max-width: 320px;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.events-panel .btn-primary {
+  align-self: flex-start;
+  position: relative;
+}
+
+.events-spec {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.events-spec li {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  align-items: start;
+}
+
+.events-spec li:last-child { border-bottom: none; padding-bottom: 0; }
+
+.events-spec strong {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--cyan);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding-top: 2px;
+}
+
+.events-formats {
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+
+.format-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.format-row span {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--ink-soft);
+  border: 1px solid var(--line-soft);
+  padding: 6px 10px;
+  border-radius: 4px;
+  letter-spacing: 0.08em;
+}
+
+/* =========================================================
    PACKAGES
    ========================================================= */
 
@@ -745,6 +866,50 @@ body {
   font-size: clamp(1.9rem, 3.8vw, 3rem);
   line-height: 1.03;
   margin-top: 10px;
+}
+
+.founder-card {
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(8, 6, 16, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.founder-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--cyan);
+  letter-spacing: 0.14em;
+}
+
+.founder-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.founder-alias {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.founder-card p {
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.founder-card em {
+  font-style: italic;
+  color: var(--cyan);
 }
 
 .about-text p {
@@ -904,6 +1069,13 @@ body {
   margin-top: 4px;
 }
 
+.footer-founder {
+  font-family: var(--font-mono);
+  font-size: 0.64rem !important;
+  letter-spacing: 0.06em;
+  color: var(--cyan) !important;
+}
+
 .footer-links {
   display: flex;
   gap: 16px;
@@ -943,6 +1115,7 @@ body {
   }
 
   .live-grid,
+  .events-grid,
   .about-section,
   .contact-section {
     grid-template-columns: 1fr;
@@ -983,7 +1156,8 @@ body {
   .hero { padding: 6vh 5vw 5vh; }
   .section { padding: 7vh 5vw; }
 
-  .live-spec li {
+  .live-spec li,
+  .events-spec li {
     grid-template-columns: 1fr;
     gap: 4px;
   }
