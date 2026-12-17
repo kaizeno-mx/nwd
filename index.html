@@ -1,395 +1,1169 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NWD — Nu World Digital | Artist &amp; Entertainment Marketing</title>
-  <meta name="description" content="Nu World Digital (NWD) — Independent digital marketing studio exclusively for artists, labels, and entertainment brands. Windhoek, Namibia. Free rollout audit." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
-  <script>document.documentElement.classList.add('js');</script>
-</head>
-<body>
+/* =========================================================
+   NWD — NU WORLD DIGITAL
+   Independent Artist & Entertainment Digital Marketing Studio
+   ========================================================= */
 
-  <div class="bg-glow"></div>
-  <div class="grain"></div>
+:root {
+  --bg: #06050a;
+  --bg-2: #0b0914;
+  --bg-3: #110d1e;
+  --panel: rgba(16, 12, 28, 0.84);
+  --panel-solid: #0f0c1a;
+  --ink: #f3f0ff;
+  --ink-soft: #c2bdd6;
+  --muted: #9a94b2;
+  --violet: #8b5cf6;
+  --violet-deep: #6d28d9;
+  --cyan: #22d3ee;
+  --cyan-soft: rgba(34, 211, 238, 0.14);
+  --line: rgba(139, 92, 246, 0.24);
+  --line-soft: rgba(255, 255, 255, 0.08);
+  --glow-violet: rgba(139, 92, 246, 0.22);
+  --glow-cyan: rgba(34, 211, 238, 0.16);
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
 
-  <!-- NAV -->
-  <header class="nav">
-    <a href="#" class="brand">
-      <span class="brand-logo">NWD</span>
-      <span class="brand-text">
-        <strong>NU WORLD DIGITAL</strong>
-        <small>MARKETING. AMPLIFICATION. CULTURE.</small>
-      </span>
-    </a>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 
-    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+}
 
-    <nav class="nav-links" id="navLinks">
-      <a href="#services">Services</a>
-      <a href="#live">NWD Live</a>
-      <a href="#packages">Packages</a>
-      <a href="#about">About</a>
-      <a href="#audit" class="nav-cta">FREE AUDIT →</a>
-    </nav>
-  </header>
+/* Background glow + grain */
+.bg-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 15% 15%, var(--glow-violet), transparent 42%),
+    radial-gradient(circle at 85% 20%, var(--glow-cyan), transparent 40%),
+    radial-gradient(circle at 50% 85%, rgba(124, 58, 237, 0.12), transparent 52%);
+}
 
-  <main>
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  z-index: 999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-left">
-        <span class="eyebrow">DATA DRIVEN. CULTURE FOCUSED.</span>
-        <h1>
-          DIGITAL POWER.<br>
-          CREATIVE IMPACT.<br>
-          <span class="grad-text">REAL RESULTS.</span>
-        </h1>
-        <p class="hero-copy">
-          Nu World Digital (NWD) is an independent digital marketing studio built exclusively
-          for artists, producers, labels, and entertainment brands. We engineer release campaigns,
-          grow audiences, and turn streams, tickets, and fanbases into long-term cultural leverage.
-        </p>
-        <div class="hero-actions">
-          <a href="#audit" class="btn-primary">GET A FREE ROLLOUT AUDIT →</a>
-          <a href="#process" class="btn-ghost">SEE HOW IT WORKS</a>
-        </div>
+/* Shared helpers */
+.mono,
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
 
-        <div class="hero-pillars">
-          <div><span>01</span> Artist &amp; Label Marketing</div>
-          <div><span>02</span> Release &amp; Single Rollouts</div>
-          <div><span>03</span> Paid Social &amp; Streaming Growth</div>
-          <div><span>04</span> Independent · Windhoek, NA</div>
-        </div>
-      </div>
+.grad-text {
+  background: linear-gradient(90deg, var(--violet), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
 
-      <div class="hero-right">
-        <div class="dashboard-mock">
-          <div class="dash-head">
-            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-            <span class="dash-title">NWD // SAMPLE REPORT — FIVE-NUMBER READ</span>
-          </div>
+/* Reveal on scroll */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
 
-          <div class="dash-grid">
-            <div class="dash-card">
-              <span class="d-label">STREAMS · ALL TRACKS</span>
-              <strong class="d-val cyan">12,480</strong>
-              <small class="d-note">+8.2% week over week</small>
-              <div class="sparkline"></div>
-            </div>
-            <div class="dash-card">
-              <span class="d-label">SAVES / SAVE RATE</span>
-              <strong class="d-val violet">642 · 5.1%</strong>
-              <small class="d-note">+18.4% — saves up while streams hold</small>
-            </div>
-            <div class="dash-card">
-              <span class="d-label">PLAYLIST ADDS</span>
-              <strong class="d-val cyan">14</strong>
-              <small class="d-note">editorial 0 · algorithmic 9 · user 5</small>
-            </div>
-            <div class="dash-card">
-              <span class="d-label">FOLLOWERS / LISTENERS</span>
-              <strong class="d-val violet">+312</strong>
-              <small class="d-note">+4.6% month over month</small>
-            </div>
-            <div class="dash-card span-2">
-              <span class="d-label">TOP SOURCE + GEOGRAPHY</span>
-              <strong class="d-val white">EDITORIAL PLAYLISTS · LONDON, UK</strong>
-              <small class="d-note">Sample report. You get one of these every week during a rollout.</small>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
 
-    <!-- PROCESS STRIP -->
-    <section id="process" class="process-strip">
-      <div class="process-grid">
-        <div class="process-step">
-          <span class="p-num">01</span>
-          <strong>Request a free audit</strong>
-          <p>Fill the form. Two minutes. No call needed.</p>
-        </div>
-        <div class="process-step">
-          <span class="p-num">02</span>
-          <strong>Get a written read</strong>
-          <p>One page, 48 hours. What worked, what leaked, what to change.</p>
-        </div>
-        <div class="process-step">
-          <span class="p-num">03</span>
-          <strong>Run the rollout</strong>
-          <p>Fixed scope, fixed price. Plan, content, DSPs, report.</p>
-        </div>
-      </div>
-    </section>
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
 
-    <!-- SERVICES -->
-    <section id="services" class="section" data-reveal>
-      <div class="section-head">
-        <span class="mono">01 / WHAT WE DO</span>
-        <h2>Strictly artist &amp;<br>entertainment marketing.</h2>
-        <p>
-          No generic corporate fluff. Every campaign is engineered around music releases, visual drops,
-          live events, fashion capsules, and artist brand equity.
-        </p>
-      </div>
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 5vw;
+  background: rgba(6, 5, 10, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
 
-      <div class="services-grid">
-        <div class="service-card">
-          <span class="s-num">01</span>
-          <h3>Release Campaign Strategy</h3>
-          <p>End-to-end single, EP, and album rollouts. Pre-release teasing, drop-day coordination, content calendars, and post-release sustain.</p>
-        </div>
-        <div class="service-card">
-          <span class="s-num">02</span>
-          <h3>Branding &amp; Artist Identity</h3>
-          <p>Visual direction, cover art briefs, artist press kits (EPK), moodboards, aesthetic positioning, and fashion/lifestyle crossovers.</p>
-        </div>
-        <div class="service-card">
-          <span class="s-num">03</span>
-          <h3>Paid Social &amp; Growth Ads</h3>
-          <p>Meta, TikTok, Instagram, and YouTube ad campaigns built to drive streams, video views, ticket sales, and fan conversions.</p>
-        </div>
-        <div class="service-card">
-          <span class="s-num">04</span>
-          <h3>Streaming &amp; Playlist Pitching</h3>
-          <p>DSP optimization, editorial/independent playlist outreach, smart-link funnels, and release-day algorithm priming.</p>
-        </div>
-        <div class="service-card">
-          <span class="s-num">05</span>
-          <h3>Audience Analytics &amp; Data</h3>
-          <p>Listener geography, engagement diagnostics, content performance tracking, and weekly reporting so decisions are based on numbers.</p>
-        </div>
-        <div class="service-card">
-          <span class="s-num">06</span>
-          <h3>Artist Platforms &amp; Automation</h3>
-          <p>Artist websites, link-in-bio hubs, fan email/WhatsApp funnels, content scheduling, and automated drop announcements.</p>
-        </div>
-      </div>
-    </section>
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ink);
+}
 
-    <!-- NWD LIVE -->
-    <section id="live" class="section live-section" data-reveal>
-      <div class="section-head">
-        <span class="mono">02 / NWD LIVE</span>
-        <h2>Stripped-back performances,<br>shot for YouTube.</h2>
-        <p>
-          NWD Live is our session series: 2–3 songs, one room, one take where possible.
-          You get the master, the clips, and the stills. We publish the session on the NWD Live channel.
-          One shoot gives you a month of rollout content.
-        </p>
-      </div>
+.brand-logo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.3rem;
+  padding: 7px 12px;
+  background: linear-gradient(135deg, var(--violet), var(--cyan));
+  color: #04020a;
+  border-radius: 4px;
+  letter-spacing: -0.03em;
+  box-shadow: 0 0 24px rgba(139, 92, 246, 0.35);
+}
 
-      <div class="live-grid">
-        <div class="live-screen">
-          <span class="live-tag">NWD LIVE · SESSIONS</span>
-          <strong class="live-title">FIRST SESSIONS<br>PUBLISHING SOON</strong>
-          <p class="live-note">Apply to be on the first wave. Sessions are shot in Windhoek and published on YouTube.</p>
-          <a href="#audit" class="btn-primary">APPLY TO PERFORM →</a>
-        </div>
+.brand-text { display: flex; flex-direction: column; }
 
-        <ul class="live-spec">
-          <li><strong>Format</strong> 2–3 songs, 12–18 minutes, stripped back</li>
-          <li><strong>Location</strong> One room with character — not a studio</li>
-          <li><strong>Takes</strong> One take where possible, minimal edits</li>
-          <li><strong>Audio first</strong> External mic, treated room, gain staged before you press record</li>
-          <li><strong>You receive</strong> Edited master, 3–5 vertical clips, 2–3 stills</li>
-          <li><strong>NWD receives</strong> Right to publish on NWD Live YouTube channel</li>
-          <li><strong>Terms</strong> One-page performance release signed before the shoot</li>
-        </ul>
-      </div>
-    </section>
+.brand-text strong {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+}
 
-    <!-- PACKAGES -->
-    <section id="packages" class="section packages-section" data-reveal>
-      <div class="section-head">
-        <span class="mono">03 / PACKAGES</span>
-        <h2>Fixed scope.<br>Fixed price.</h2>
-        <p>Start with the free audit. If it's useful, we scope a rollout around what you're actually releasing.</p>
-      </div>
+.brand-text small {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
 
-      <div class="packages-grid">
-        <div class="package-card">
-          <span class="package-tier">01 — AUDIT</span>
-          <strong class="package-price">FREE</strong>
-          <span class="package-sub">first 2–3 per month</span>
-          <p>One-page written read on your last release. What the rollout did, where attention leaked, and what I'd do differently.</p>
-          <ul class="package-list">
-            <li>Delivered in 48 hours</li>
-            <li>Written, no call needed</li>
-            <li>Includes a DSP gap check</li>
-          </ul>
-          <a href="#audit" class="btn-ghost">REQUEST AUDIT →</a>
-        </div>
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
 
-        <div class="package-card featured">
-          <span class="package-tier">02 — LAUNCH</span>
-          <strong class="package-price">from N$5,500</strong>
-          <span class="package-sub">~£240 · single release</span>
-          <p>A 4-week rollout for one single. Plan, content, DSP setup and pitching, release-day infrastructure, and a post-release read.</p>
-          <ul class="package-list">
-            <li>Services 01, 02, 04, 05, 06</li>
-            <li>Rollout calendar + content system</li>
-            <li>DSP claim, editorial pitch, smart-link</li>
-            <li>Post-release report with DSP data</li>
-          </ul>
-          <a href="#audit" class="btn-primary">START WITH AN AUDIT →</a>
-        </div>
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
 
-        <div class="package-card">
-          <span class="package-tier">03 — ROLLOUT</span>
-          <strong class="package-price">from N$12,000</strong>
-          <span class="package-sub">~£520 · single or EP</span>
-          <p>Launch, plus an NWD Live session, weekly reporting, and paid social management.</p>
-          <ul class="package-list">
-            <li>Everything in Launch</li>
-            <li>One NWD Live session (master + clips + stills)</li>
-            <li>Weekly five-number DSP report</li>
-            <li>Ads management (client pays ad spend directly)</li>
-          </ul>
-          <a href="#audit" class="btn-ghost">START WITH AN AUDIT →</a>
-        </div>
+.nav-links a:hover { color: var(--ink); }
 
-        <div class="package-card">
-          <span class="package-tier">04 — FULL CAMPAIGN</span>
-          <strong class="package-price">from N$25,000</strong>
-          <span class="package-sub">~£1,080 · EP or album</span>
-          <p>Multi-single sequencing across 8–12 weeks, with everything above and full campaign architecture.</p>
-          <ul class="package-list">
-            <li>Everything in Rollout</li>
-            <li>Multi-single sequencing</li>
-            <li>Full content system</li>
-            <li>Fashion / event / drop coordination</li>
-          </ul>
-          <a href="#audit" class="btn-ghost">START WITH AN AUDIT →</a>
-        </div>
-      </div>
+.nav-cta {
+  padding: 9px 16px;
+  border: 1px solid var(--cyan);
+  border-radius: 4px;
+  color: var(--cyan) !important;
+  font-family: var(--font-mono);
+  font-size: 0.72rem !important;
+  letter-spacing: 0.08em;
+  transition: 0.25s ease;
+}
 
-      <div class="addon-strip">
-        <span class="mono">À LA CARTE</span>
-        <div class="addon-grid">
-          <div class="addon"><strong>DSP Setup &amp; Claim</strong><span>from N$1,750</span></div>
-          <div class="addon"><strong>Release-Day Setup</strong><span>from N$3,000</span></div>
-          <div class="addon"><strong>NWD Live Session</strong><span>from N$5,500</span></div>
-          <div class="addon"><strong>Content System</strong><span>from N$6,000/month</span></div>
-          <div class="addon"><strong>Ads Management</strong><span>15–20% of spend</span></div>
-        </div>
-      </div>
-    </section>
+.nav-cta:hover {
+  background: linear-gradient(90deg, var(--violet), var(--cyan));
+  color: #04020a !important;
+  border-color: transparent;
+}
 
-    <!-- ABOUT -->
-    <section id="about" class="section about-section" data-reveal>
-      <div>
-        <span class="mono">04 / ABOUT NWD</span>
-        <h2>Independent by design.<br>Artist-first by rule.</h2>
-      </div>
-      <div class="about-text">
-        <p>
-          Nu World Digital is an independent digital marketing studio based in Windhoek, Namibia,
-          built to solve a specific problem: artists and entertainment brands often have the talent and the work,
-          but lack the campaign architecture, data tracking, and digital amplification to turn releases into real traction.
-        </p>
-        <p>
-          NWD works strictly in music, entertainment, fashion-lifestyle, and creative culture. Built by an artist —
-          every system we use has been built for our own releases first, then offered to the artists and brands we work with.
-        </p>
-        <div class="about-facts">
-          <span>BASE: WINDHOEK, NAMIBIA</span>
-          <span>FOCUS: ARTIST &amp; ENTERTAINMENT ONLY</span>
-          <span>BUILT BY AN ARTIST</span>
-          <span>INDEPENDENT</span>
-        </div>
-      </div>
-    </section>
+.menu-btn {
+  display: none;
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+}
 
-    <!-- AUDIT / CONTACT -->
-    <section id="audit" class="section contact-section" data-reveal>
-      <div class="contact-left">
-        <span class="mono">05 / REQUEST A FREE AUDIT</span>
-        <h2>Get a one-page read<br>on your last release.</h2>
-        <p>
-          Fill the form. Within 48 hours you'll get a written audit: what the rollout did, where attention leaked,
-          and what I'd do differently for the next one. Written, no call needed.
-        </p>
-        <div class="contact-details">
-          <span>EMAIL: hello@nuworlddigital.com</span>
-          <span>LOCATION: WINDHOEK, NAMIBIA</span>
-          <span>INDEPENDENT STUDIO · ARTIST &amp; ENTERTAINMENT ONLY</span>
-        </div>
-        <p class="audit-note">
-          Prefer to book a call first?
-          <a href="https://cal.com/YOUR_HANDLE" target="_blank" rel="noopener">Pick a 30-minute slot →</a>
-        </p>
-      </div>
+/* =========================================================
+   HERO
+   ========================================================= */
 
-      <form class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-        <input type="hidden" name="_subject" value="New NWD Audit Request" />
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 40px;
+  padding: 8vh 5vw 6vh;
+  max-width: 1350px;
+  margin: 0 auto;
+  align-items: center;
+}
 
-        <label>
-          NAME / STAGE NAME
-          <input type="text" name="name" required placeholder="Your name / stage name / label" />
-        </label>
-        <label>
-          EMAIL / WHATSAPP
-          <input type="text" name="contact" required placeholder="you@domain.com / +264..." />
-        </label>
-        <label>
-          STREAMING LINK
-          <input type="text" name="streaming_link" required placeholder="Spotify, Apple Music, YouTube, SoundCloud link — or 'pre-release, nothing out yet'" />
-        </label>
-        <label>
-          INSTAGRAM / TIKTOK HANDLE
-          <input type="text" name="social" placeholder="@handle" />
-        </label>
-        <label>
-          RELEASE DATE
-          <input type="text" name="release_date" placeholder="e.g. 14 March, or 'no date yet'" />
-        </label>
-        <label>
-          RELEASE TYPE
-          <select name="type">
-            <option>Single</option>
-            <option>EP</option>
-            <option>Album</option>
-            <option>Fashion drop / capsule</option>
-            <option>Event / show</option>
-            <option>Other</option>
-          </select>
-        </label>
-        <label>
-          ANYTHING TO FOCUS THE AUDIT ON (OPTIONAL)
-          <textarea name="message" rows="3" placeholder="What you want the audit to look at — content, DSP setup, playlist pitching, paid ads..."></textarea>
-        </label>
-        <button type="submit" class="btn-primary">REQUEST MY AUDIT →</button>
-        <small class="form-note">You'll get a written audit within 48 hours. No pitch attached.</small>
-      </form>
-    </section>
+.hero-left { animation: rise 0.8s ease both; }
+.hero-right { animation: rise 0.8s 0.15s ease both; }
 
-  </main>
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
-  <footer class="footer">
-    <div class="footer-top">
-      <div>
-        <strong>NWD — NU WORLD DIGITAL</strong>
-        <p>Independent Artist &amp; Entertainment Digital Marketing Studio · Windhoek, Namibia</p>
-      </div>
-      <div class="footer-links">
-        <a href="#services">Services</a>
-        <a href="#live">NWD Live</a>
-        <a href="#packages">Packages</a>
-        <a href="#about">About</a>
-        <a href="#audit">Request Audit</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 Nu World Digital (NWD). All rights reserved.</span>
-      <span>INDEPENDENT STUDIO · ARTIST &amp; ENTERTAINMENT ONLY</span>
-    </div>
-  </footer>
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.8vw, 5.3rem);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  margin: 14px 0 20px;
+}
 
-  <script src="script.js"></script>
-</body>
-</html>
+.hero-copy {
+  color: var(--ink-soft);
+  max-width: 560px;
+  margin-bottom: 28px;
+  font-size: 1.02rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.btn-primary,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: 0.25s ease;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, var(--violet), var(--cyan));
+  color: #04020a;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 8px 28px rgba(139, 92, 246, 0.28);
+}
+
+.btn-primary:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.btn-ghost:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.hero-pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--muted);
+}
+
+.hero-pillars span {
+  color: var(--violet);
+  margin-right: 6px;
+}
+
+/* =========================================================
+   DASHBOARD MOCK (sample report)
+   ========================================================= */
+
+.dashboard-mock {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(139, 92, 246, 0.08) inset;
+  backdrop-filter: blur(10px);
+}
+
+.dash-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.dot.red { background: #ff5f56; }
+.dot.yellow { background: #ffbd2e; }
+.dot.green { background: #27c93f; }
+
+.dash-title {
+  margin-left: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.dash-card {
+  background: rgba(8, 6, 16, 0.88);
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  padding: 14px;
+  transition: border-color 0.2s ease;
+}
+
+.dash-card:hover { border-color: var(--line); }
+.dash-card.span-2 { grid-column: span 2; }
+
+.d-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--muted);
+  letter-spacing: 0.12em;
+  margin-bottom: 6px;
+}
+
+.d-val {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  display: block;
+  line-height: 1.1;
+}
+
+.d-val.cyan { color: var(--cyan); }
+.d-val.violet { color: var(--violet); }
+.d-val.white { color: var(--ink); font-size: 1.08rem; }
+
+.d-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.sparkline {
+  height: 26px;
+  margin-top: 10px;
+  border-radius: 3px;
+  background:
+    linear-gradient(180deg, rgba(34, 211, 238, 0.35), transparent),
+    repeating-linear-gradient(90deg, var(--cyan) 0 2px, transparent 2px 8px);
+  opacity: 0.7;
+}
+
+/* =========================================================
+   PROCESS STRIP
+   ========================================================= */
+
+.process-strip {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 32px 5vw;
+  background: rgba(11, 9, 20, 0.68);
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  max-width: 1350px;
+  margin: 0 auto;
+}
+
+.process-step { position: relative; }
+
+.p-num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--cyan);
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.process-step strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+.process-step p {
+  color: var(--muted);
+  font-size: 0.88rem;
+  max-width: 260px;
+}
+
+/* =========================================================
+   SECTIONS
+   ========================================================= */
+
+.section {
+  padding: 9vh 5vw;
+  max-width: 1350px;
+  margin: 0 auto;
+}
+
+.section-head { margin-bottom: 40px; }
+
+.section-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin: 10px 0 12px;
+}
+
+.section-head p {
+  color: var(--muted);
+  max-width: 600px;
+}
+
+/* =========================================================
+   SERVICES
+   ========================================================= */
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.service-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 26px;
+  transition: 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--violet), var(--cyan), transparent);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.service-card:hover {
+  border-color: var(--cyan);
+  transform: translateY(-3px);
+}
+
+.service-card:hover::before { opacity: 1; }
+
+.s-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--cyan);
+  letter-spacing: 0.1em;
+}
+
+.service-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin: 10px 0;
+}
+
+.service-card p {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* =========================================================
+   NWD LIVE
+   ========================================================= */
+
+.live-section { border-top: 1px solid var(--line); }
+
+.live-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.live-screen {
+  aspect-ratio: 16 / 10;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(139, 92, 246, 0.22), transparent 60%),
+    radial-gradient(circle at 70% 70%, rgba(34, 211, 238, 0.14), transparent 55%),
+    var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+.live-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 255, 255, 0.015) 3px 4px);
+  pointer-events: none;
+}
+
+.live-tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--cyan);
+  letter-spacing: 0.14em;
+  position: relative;
+}
+
+.live-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  line-height: 1.05;
+  color: var(--ink);
+  position: relative;
+}
+
+.live-note {
+  color: var(--muted);
+  font-size: 0.86rem;
+  max-width: 320px;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.live-screen .btn-primary {
+  align-self: flex-start;
+  position: relative;
+}
+
+.live-spec {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.live-spec li {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  align-items: start;
+}
+
+.live-spec li:last-child { border-bottom: none; padding-bottom: 0; }
+
+.live-spec strong {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--cyan);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding-top: 2px;
+}
+
+/* =========================================================
+   NWD EVENTS
+   ========================================================= */
+
+.events-section { border-top: 1px solid var(--line); }
+
+.events-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.events-panel {
+  aspect-ratio: 16 / 10;
+  background:
+    radial-gradient(circle at 70% 25%, rgba(139, 92, 246, 0.24), transparent 55%),
+    radial-gradient(circle at 25% 80%, rgba(34, 211, 238, 0.16), transparent 55%),
+    var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+.events-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 255, 255, 0.015) 3px 4px);
+  pointer-events: none;
+}
+
+.event-tag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--cyan);
+  letter-spacing: 0.14em;
+  position: relative;
+}
+
+.event-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  line-height: 1.05;
+  color: var(--ink);
+  position: relative;
+}
+
+.event-note {
+  color: var(--muted);
+  font-size: 0.86rem;
+  max-width: 320px;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.events-panel .btn-primary {
+  align-self: flex-start;
+  position: relative;
+}
+
+.events-spec {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.events-spec li {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  align-items: start;
+}
+
+.events-spec li:last-child { border-bottom: none; padding-bottom: 0; }
+
+.events-spec strong {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--cyan);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding-top: 2px;
+}
+
+.events-formats {
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+
+.format-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.format-row span {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--ink-soft);
+  border: 1px solid var(--line-soft);
+  padding: 6px 10px;
+  border-radius: 4px;
+  letter-spacing: 0.08em;
+}
+
+/* =========================================================
+   PACKAGES
+   ========================================================= */
+
+.packages-section { border-top: 1px solid var(--line); }
+
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.package-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: 0.25s ease;
+}
+
+.package-card:hover {
+  border-color: var(--cyan);
+  transform: translateY(-3px);
+}
+
+.package-card.featured {
+  border-color: var(--cyan);
+  box-shadow: 0 0 30px rgba(34, 211, 238, 0.12);
+}
+
+.package-tier {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--cyan);
+  letter-spacing: 0.14em;
+}
+
+.package-price {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.package-sub {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+.package-card p {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  margin: 4px 0 6px;
+}
+
+.package-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 0 14px;
+  margin-bottom: auto;
+  border-top: 1px solid var(--line-soft);
+}
+
+.package-list li {
+  font-size: 0.82rem;
+  color: var(--muted);
+  padding-left: 14px;
+  position: relative;
+}
+
+.package-list li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.package-card .btn-primary,
+.package-card .btn-ghost {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.addon-strip {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+
+.addon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.addon {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  background: rgba(8, 6, 16, 0.6);
+}
+
+.addon strong {
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.addon span {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--cyan);
+  letter-spacing: 0.06em;
+}
+
+/* =========================================================
+   ABOUT
+   ========================================================= */
+
+.about-section {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 40px;
+  border-top: 1px solid var(--line);
+}
+
+.about-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+  line-height: 1.03;
+  margin-top: 10px;
+}
+
+.founder-card {
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(8, 6, 16, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.founder-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--cyan);
+  letter-spacing: 0.14em;
+}
+
+.founder-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.founder-alias {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.founder-card p {
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.founder-card em {
+  font-style: italic;
+  color: var(--cyan);
+}
+
+.about-text p {
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+
+.about-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.about-facts span {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--cyan);
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  border-radius: 4px;
+  letter-spacing: 0.06em;
+}
+
+/* =========================================================
+   AUDIT / CONTACT
+   ========================================================= */
+
+.contact-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+  border-top: 1px solid var(--line);
+}
+
+.contact-left h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.3rem);
+  line-height: 1.02;
+  margin: 10px 0 14px;
+}
+
+.contact-left p {
+  color: var(--muted);
+  max-width: 420px;
+  margin-bottom: 20px;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--cyan);
+  letter-spacing: 0.08em;
+}
+
+.audit-note {
+  margin-top: 22px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.audit-note a {
+  color: var(--cyan);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  transition: color 0.2s ease;
+}
+
+.audit-note a:hover { color: var(--ink); }
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 12px 14px;
+  border-radius: 4px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #6f6984;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.12);
+}
+
+.contact-form button { margin-top: 4px; }
+
+.contact-form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
+.form-note {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.footer {
+  border-top: 1px solid var(--line);
+  background: #040308;
+  padding: 36px 5vw;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.footer-top strong {
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+}
+
+.footer-top p {
+  color: var(--muted);
+  font-size: 0.84rem;
+  margin-top: 4px;
+}
+
+.footer-founder {
+  font-family: var(--font-mono);
+  font-size: 0.64rem !important;
+  letter-spacing: 0.06em;
+  color: var(--cyan) !important;
+}
+
+.footer-links {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.82rem;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover { color: var(--cyan); }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: #66607c;
+  letter-spacing: 0.06em;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1000px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .live-grid,
+  .events-grid,
+  .about-section,
+  .contact-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .menu-btn { display: block; }
+
+  .nav-links {
+    position: absolute;
+    top: 74px;
+    left: 5vw;
+    right: 5vw;
+    background: #0b0914;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    display: none;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  }
+
+  .nav-links.open { display: flex; }
+
+  .nav-cta {
+    width: 100%;
+    text-align: center;
+  }
+
+  .dash-grid { grid-template-columns: 1fr; }
+  .dash-card.span-2 { grid-column: span 1; }
+}
+
+@media (max-width: 600px) {
+  .hero { padding: 6vh 5vw 5vh; }
+  .section { padding: 7vh 5vw; }
+
+  .live-spec li,
+  .events-spec li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
