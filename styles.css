@@ -444,165 +444,60 @@ body {
 }
 
 /* =========================================================
-   SERVICES — TABBED ACCORDION
+   SERVICES
    ========================================================= */
 
-.services-tabs {
-  display: flex;
-  gap: 8px;
-  height: 620px;
-  overflow: hidden;
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
 }
 
-.service-tab {
-  flex: 1 1 0;
-  min-width: 0;
+.service-card {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 8px;
-  overflow: hidden;
+  padding: 26px;
+  transition: 0.25s ease;
   position: relative;
-  cursor: pointer;
-  transition: flex-grow 0.55s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s ease;
+  overflow: hidden;
 }
 
-.service-tab:hover:not(.active) {
-  border-color: var(--cyan);
-  background: rgba(16, 12, 28, 0.94);
-}
-
-.service-tab.active {
-  flex-grow: 6;
-  cursor: default;
-  border-color: var(--cyan);
-  box-shadow: 0 0 30px rgba(34, 211, 238, 0.12);
-}
-
-.service-tab:focus-visible {
-  outline: 2px solid var(--cyan);
-  outline-offset: 2px;
-}
-
-/* Header — vertical in collapsed state */
-.tab-header {
+.service-card::before {
+  content: "";
   position: absolute;
-  inset: 0;
-  padding: 20px 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 14px;
-  pointer-events: none;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--violet), var(--cyan), transparent);
+  opacity: 0;
+  transition: opacity 0.25s ease;
 }
 
-.tab-number {
+.service-card:hover {
+  border-color: var(--cyan);
+  transform: translateY(-3px);
+}
+
+.service-card:hover::before { opacity: 1; }
+
+.s-num {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--cyan);
   letter-spacing: 0.1em;
 }
 
-.tab-title {
+.service-card h3 {
   font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--ink-soft);
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  transform: rotate(180deg);
-  white-space: nowrap;
-  letter-spacing: 0.04em;
-  max-height: calc(100% - 80px);
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* Active — header becomes top bar, content below */
-.service-tab.active .tab-header {
-  position: static;
-  padding: 22px 24px 14px;
-  flex-direction: row;
-  align-items: baseline;
-  justify-content: flex-start;
-  gap: 12px;
-  pointer-events: auto;
-}
-
-.service-tab.active .tab-title {
-  writing-mode: horizontal-tb;
-  transform: none;
-  max-height: none;
-  color: var(--ink);
   font-size: 1.15rem;
-  white-space: normal;
-  overflow: visible;
-  text-overflow: clip;
+  margin: 10px 0;
 }
 
-/* Content */
-.service-tab .tab-content {
-  display: none;
-}
-
-.service-tab.active .tab-content {
-  display: block;
-  padding: 0 24px 24px;
-  height: calc(100% - 66px);
-  overflow-y: auto;
-}
-
-.tab-desc {
+.service-card p {
   color: var(--muted);
   font-size: 0.92rem;
-  line-height: 1.55;
-  margin-bottom: 18px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--line-soft);
-}
-
-.tab-sections {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.tab-section h4 {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.14em;
-  color: var(--violet);
-  text-transform: uppercase;
-  margin-bottom: 6px;
-}
-
-.tab-section ul {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.tab-section ul li {
-  padding-left: 14px;
-  position: relative;
-  color: var(--ink-soft);
-  font-size: 0.86rem;
-  line-height: 1.5;
-}
-
-.tab-section ul li::before {
-  content: "·";
-  position: absolute;
-  left: 4px;
-  color: var(--cyan);
-  font-weight: bold;
-}
-
-.tab-section p {
-  color: var(--ink-soft);
-  font-size: 0.86rem;
-  line-height: 1.55;
 }
 
 /* =========================================================
@@ -1242,56 +1137,6 @@ body {
 /* =========================================================
    RESPONSIVE
    ========================================================= */
-
-@media (max-width: 1100px) {
-  .services-tabs {
-    height: auto;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .service-tab,
-  .service-tab.active {
-    flex: 0 0 auto;
-    width: 100%;
-    min-height: 60px;
-  }
-
-  .service-tab.active {
-    min-height: 500px;
-  }
-
-  .tab-header {
-    position: static;
-    padding: 18px 20px;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 12px;
-    pointer-events: auto;
-  }
-
-  .tab-title {
-    writing-mode: horizontal-tb;
-    transform: none;
-    max-height: none;
-    font-size: 1.05rem;
-    color: var(--ink);
-    white-space: normal;
-    overflow: visible;
-  }
-
-  .service-tab.active .tab-header {
-    padding: 18px 20px 12px;
-  }
-
-  .service-tab.active .tab-content {
-    display: block;
-    padding: 0 20px 20px;
-    height: auto;
-    overflow-y: visible;
-  }
-}
 
 @media (max-width: 1000px) {
   .hero {
